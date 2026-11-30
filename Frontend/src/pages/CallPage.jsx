@@ -38,9 +38,10 @@ const CallPage = () => {
       if(!authUser ||!tokenData || !callId){return}
       try{
         const user = {
-    id: authUser._id,
-    name: authUser.fullName,
-}
+          id:authUser._id,
+          name:authUser.fullName,
+          image:authUser.profilePic,
+        }
 
         const videoClient = new StreamVideoClient({
           apiKey:STREAM_API_KEY,

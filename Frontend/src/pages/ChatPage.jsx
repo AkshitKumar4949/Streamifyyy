@@ -42,12 +42,11 @@ const ChatPage = () => {
         console.log("Initializing strean chat client...")
         const client = StreamChat.getInstance(STREAM_API_KEY)
 
-        
-await client.connectUser({
-    id: authUser._id,
-    name: authUser.fullName
-}, tokenData.token)
-
+        await client.connectUser({
+          id: authUser._id,
+          name:authUser.fullName,
+          image: authUser.profilePic
+        }, tokenData.token)
 
         const channelId = [authUser._id,targetUserId].sort().join("-")
         const currChannel = client.channel("messaging",channelId,{
